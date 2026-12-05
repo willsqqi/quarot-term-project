@@ -1,0 +1,4 @@
+phase,launches,summed_kernel_ms,online_hadamard_ranges,online_hadamard_kernel_ms,online_hadamard_pct_phase_kernel_ms
+prefill,3661,664.349219,96,103.718981,15.612117548075268
+decode,529971,4157.290753,16256,97.846448,2.353610892608165
+unattributed,0,0.0,0,,

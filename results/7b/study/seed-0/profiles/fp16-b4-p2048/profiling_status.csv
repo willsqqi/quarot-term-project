@@ -1,0 +1,13 @@
+tool,phase,kernel_family,status,detail
+nsys,prefill,all,ok,2285 attributed CUDA kernel launches
+nsys,decode,all,ok,351155 attributed CUDA kernel launches
+ncu,prefill,hadamard,absent,No kernel of this named family in the Nsight Systems phase
+ncu,prefill,kv_cache,failed,/scratch/sq2326/quarot-7b/env/bin/ncu exited 1. See ncu-prefill-kv_cache.log.
+ncu,prefill,attention,failed,/scratch/sq2326/quarot-7b/env/bin/ncu exited 1. See ncu-prefill-attention.log.
+ncu,prefill,gemm,failed,/scratch/sq2326/quarot-7b/env/bin/ncu exited 1. See ncu-prefill-gemm.log.
+ncu,prefill,quantization,absent,No kernel of this named family in the Nsight Systems phase
+ncu,decode,hadamard,absent,No kernel of this named family in the Nsight Systems phase
+ncu,decode,kv_cache,failed,/scratch/sq2326/quarot-7b/env/bin/ncu exited 1. See ncu-decode-kv_cache.log.
+ncu,decode,attention,failed,/scratch/sq2326/quarot-7b/env/bin/ncu exited 1. See ncu-decode-attention.log.
+ncu,decode,gemm,failed,/scratch/sq2326/quarot-7b/env/bin/ncu exited 1. See ncu-decode-gemm.log.
+ncu,decode,quantization,absent,No kernel of this named family in the Nsight Systems phase

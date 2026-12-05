@@ -1,6 +1,11 @@
 {
   "timing_grid_attempted": true,
   "out_of_memory": [],
-  "profiling": "none",
-  "pending_profiles": []
+  "profiling": "all",
+  "pending_profiles": [
+    "fp16-b1-p128",
+    "fp16-b4-p2048",
+    "int4-b1-p128",
+    "int4-b4-p2048"
+  ]
 }

@@ -1,0 +1,3 @@
+model,preset,variant,wikitext2_ppl,piqa_acc,piqa_acc_norm,ppl_targets,piqa_examples,calibration_sequences,rotation_seconds,weight_quant_seconds
+meta-llama/Llama-2-7b-hf,study,fp16,5.472152288450553,0.780739934711643,0.7910772578890098,339802,1838,0,0.0,0.0
+meta-llama/Llama-2-7b-hf,study,quarot_gptq_kv4,6.095995328814611,0.7524483133841132,0.766050054406964,339802,1838,128,85.397387327,946.9266841639999

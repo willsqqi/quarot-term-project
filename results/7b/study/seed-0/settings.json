@@ -1,0 +1,56 @@
+{
+  "model": "meta-llama/Llama-2-7b-hf",
+  "snapshot": "01c7f73d771dfac7d292323805ebc428287df4f9",
+  "seed": 0,
+  "upstream": "5008669b08c1f11f9b64d52d16fddd47ca754c5a",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "gpu_bytes": 42430300160,
+  "driver": "610.43.02",
+  "sm": [
+    8,
+    0
+  ],
+  "torch": "2.2.1+cu121",
+  "cuda": "12.1",
+  "worker_sha256": "ca3420ad93101aeeac747c0c3c0dee1be98324fe10a602fb865e0a470eb59081",
+  "grid": [
+    [
+      1,
+      128
+    ],
+    [
+      1,
+      512
+    ],
+    [
+      1,
+      2048
+    ],
+    [
+      4,
+      128
+    ],
+    [
+      4,
+      512
+    ],
+    [
+      4,
+      2048
+    ]
+  ],
+  "tokens": 128,
+  "warmup": 5,
+  "repeats": 20,
+  "calibration": 128,
+  "profile_cases": [
+    [
+      1,
+      128
+    ],
+    [
+      4,
+      2048
+    ]
+  ]
+}

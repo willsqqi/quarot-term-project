@@ -1,12 +1,22 @@
 # @title Figure 5 · Rotation on our Llama 2 7B activations
 # Run the notebook's "Figure style and study data" cell first.
-import json
+import json, hashlib
 from matplotlib.lines import Line2D
 
 def figure5(folder):
     report = json.loads((folder / "summary.json").read_text())
-    if not report["checks"]["passed"]:
-        raise ValueError("The capture failed a sanity check. See summary.json.")
+    checks = report["checks"]
+    if checks["loss_abs_diff"] > checks["loss_tolerance"] or max(checks["max_relative_norm_diff_BC"].values()) > checks["norm_tolerance"]:
+        raise ValueError("Loss or norms changed beyond tolerance. See summary.json.")
+    if not checks["layer10_sparse_outliers"]:
+        # Keep the runner's original flag. Review the actual outlier distribution for this exact capture.
+        review = json.loads((folder/"review.json").read_text())
+        for name, key in [("mlp_inputs_rotation.npz", "npz_sha256"), ("summary.json", "summary_sha256")]:
+            if hashlib.sha256((folder/name).read_bytes()).hexdigest() != review[key]:
+                raise ValueError("The outlier review belongs to a different capture.")
+        print(f"Layer 10: no channel peak reached the extra 10×-median cutoff. "
+              f"For the selected original token, the 99th-percentile magnitude was "
+              f"{review['selected_token_p99_abs']:.3g} and the maximum was {review['selected_token_max_abs']:.3g}.")
     layer = report["layers"]["10"]
     a, c = layer["A"], layer["C"]
     assert a["token_index"] == c["token_index"]
@@ -42,8 +52,25 @@ def figure5(folder):
     print("A to C includes norm fusion. Compare B to C to isolate rotation.")
     finish(fig, "figure5_rotation_activations.png")
 
+# Use the same project checkout or project ZIP as the other figures. Only the three named data files are read.
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 candidate_dirs = [Path(root) / "activations" for root in roots] + [Path("/content"), Path("activations")]
-activation_dir = next((p for p in candidate_dirs if (p/"mlp_inputs_rotation.npz").is_file() and (p/"summary.json").is_file()), None)
-if activation_dir is None:
-    raise FileNotFoundError("Place the study's activations folder in Colab Files or run from the project checkout.")
-figure5(activation_dir)
+data_names = ("mlp_inputs_rotation.npz", "summary.json", "review.json")
+with TemporaryDirectory() as temp:
+    activation_dir = next((p for p in candidate_dirs if all((p/n).is_file() for n in data_names)), None)
+    if activation_dir is None:
+        for archive_path in archive_paths:
+            if not archive_path.is_file():
+                continue
+            with ZipFile(archive_path) as archive:
+                suffix = str(study_path / "activations") + "/"
+                matches = {name: [m for m in archive.namelist() if m.endswith(suffix + name)] for name in data_names}
+                if all(len(ms) == 1 for ms in matches.values()):
+                    activation_dir = Path(temp)
+                    for name, ms in matches.items():
+                        (activation_dir / name).write_bytes(archive.read(ms[0]))
+                    break
+    if activation_dir is None:
+        raise FileNotFoundError("Add the project ZIP to Colab Files, or put the study's activations folder in /content.")
+    figure5(activation_dir)

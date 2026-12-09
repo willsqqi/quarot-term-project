@@ -1,0 +1,263 @@
+{
+  "checkout": "5008669b08c1f11f9b64d52d16fddd47ca754c5a",
+  "model": "meta-llama/Llama-2-7b-hf",
+  "snapshot": "01c7f73d771dfac7d292323805ebc428287df4f9",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "quantizer": {
+    "bits": 4,
+    "sym": true,
+    "groupsize": -1,
+    "clip_ratio": 0.9
+  },
+  "seed": 0,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch_version": "2.2.1+cu121",
+  "job": "68226",
+  "input_sha256": "8e2fe8e70b134c1a8d429157a16f45fea03e63d75a739166de4db2170b209a47",
+  "token_selection": "First token attaining the largest absolute MLP input in A, separately per layer",
+  "loss": {
+    "A": 1.3611671924591064,
+    "B": 1.3611242771148682,
+    "C": 1.3613367080688477
+  },
+  "layers": {
+    "0": {
+      "A": {
+        "max_abs": 1.7646484375,
+        "median_channel_max": 0.1365966796875,
+        "max_to_median": 12.918677390527256,
+        "channels_at_least_10x_median": 1,
+        "top5_channels": [
+          1415,
+          2235,
+          1411,
+          1512,
+          1076
+        ],
+        "median_relative_error": 0.6569294929504395,
+        "p95_relative_error": 0.7795991033315658,
+        "token_index": 0,
+        "token_id": 1,
+        "step": 0.22688336670398712
+      },
+      "B": {
+        "max_abs": 41.6875,
+        "median_channel_max": 2.5546875,
+        "max_to_median": 16.31804281345566,
+        "channels_at_least_10x_median": 2,
+        "top5_channels": [
+          1512,
+          2298,
+          1793,
+          1076,
+          3431
+        ],
+        "median_relative_error": 0.6540942788124084,
+        "p95_relative_error": 0.7805541217327118,
+        "token_index": 0,
+        "token_id": 1,
+        "step": 1.9577008485794067
+      },
+      "C": {
+        "max_abs": 4.75,
+        "median_channel_max": 2.900390625,
+        "max_to_median": 1.6377104377104377,
+        "channels_at_least_10x_median": 0,
+        "top5_channels": [
+          3908,
+          2623,
+          2089,
+          3057,
+          2221
+        ],
+        "median_relative_error": 0.12439325451850891,
+        "p95_relative_error": 0.14928897991776466,
+        "token_index": 0,
+        "token_id": 1,
+        "step": 0.47285154461860657
+      }
+    },
+    "10": {
+      "A": {
+        "max_abs": 6.31640625,
+        "median_channel_max": 0.734375,
+        "max_to_median": 8.601063829787234,
+        "channels_at_least_10x_median": 0,
+        "top5_channels": [
+          310,
+          1415,
+          2533,
+          2298,
+          2350
+        ],
+        "median_relative_error": 0.360343337059021,
+        "p95_relative_error": 0.5242002010345459,
+        "token_index": 250,
+        "token_id": 29906,
+        "step": 0.8121093511581421
+      },
+      "B": {
+        "max_abs": 56.75,
+        "median_channel_max": 3.0830078125,
+        "max_to_median": 18.407348748812165,
+        "channels_at_least_10x_median": 4,
+        "top5_channels": [
+          310,
+          2533,
+          1512,
+          1415,
+          2298
+        ],
+        "median_relative_error": 0.5307832360267639,
+        "p95_relative_error": 0.749718713760376,
+        "token_index": 250,
+        "token_id": 29906,
+        "step": 7.296428203582764
+      },
+      "C": {
+        "max_abs": 5.46484375,
+        "median_channel_max": 3.365234375,
+        "max_to_median": 1.623911781775972,
+        "channels_at_least_10x_median": 0,
+        "top5_channels": [
+          1064,
+          1201,
+          2840,
+          891,
+          1378
+        ],
+        "median_relative_error": 0.13835324347019196,
+        "p95_relative_error": 0.1627236932516098,
+        "token_index": 250,
+        "token_id": 29906,
+        "step": 0.33323100209236145
+      }
+    },
+    "15": {
+      "A": {
+        "max_abs": 9.71875,
+        "median_channel_max": 0.89208984375,
+        "max_to_median": 10.894362342638205,
+        "channels_at_least_10x_median": 1,
+        "top5_channels": [
+          310,
+          1415,
+          2533,
+          2168,
+          2158
+        ],
+        "median_relative_error": 0.3093554973602295,
+        "p95_relative_error": 0.4382546007633209,
+        "token_index": 1545,
+        "token_id": 29906,
+        "step": 1.2495535612106323
+      },
+      "B": {
+        "max_abs": 55.0,
+        "median_channel_max": 3.162109375,
+        "max_to_median": 17.393452748610255,
+        "channels_at_least_10x_median": 4,
+        "top5_channels": [
+          310,
+          2533,
+          1512,
+          1415,
+          2158
+        ],
+        "median_relative_error": 0.44808074831962585,
+        "p95_relative_error": 0.7426910907030105,
+        "token_index": 1545,
+        "token_id": 29906,
+        "step": 7.0714287757873535
+      },
+      "C": {
+        "max_abs": 5.390625,
+        "median_channel_max": 3.4072265625,
+        "max_to_median": 1.582115219260533,
+        "channels_at_least_10x_median": 0,
+        "top5_channels": [
+          1616,
+          236,
+          855,
+          4034,
+          2513
+        ],
+        "median_relative_error": 0.1386314332485199,
+        "p95_relative_error": 0.15974238142371178,
+        "token_index": 1545,
+        "token_id": 29906,
+        "step": 0.3098772168159485
+      }
+    },
+    "31": {
+      "A": {
+        "max_abs": 17.453125,
+        "median_channel_max": 1.33984375,
+        "max_to_median": 13.026239067055394,
+        "channels_at_least_10x_median": 1,
+        "top5_channels": [
+          310,
+          1512,
+          2168,
+          788,
+          1415
+        ],
+        "median_relative_error": 0.38687214255332947,
+        "p95_relative_error": 0.6220895081758498,
+        "token_index": 974,
+        "token_id": 824,
+        "step": 2.2439732551574707
+      },
+      "B": {
+        "max_abs": 48.59375,
+        "median_channel_max": 3.123046875,
+        "max_to_median": 15.559724828017512,
+        "channels_at_least_10x_median": 2,
+        "top5_channels": [
+          1512,
+          310,
+          3556,
+          1415,
+          2168
+        ],
+        "median_relative_error": 0.7831511497497559,
+        "p95_relative_error": 0.8252582579851151,
+        "token_index": 974,
+        "token_id": 824,
+        "step": 5.5848212242126465
+      },
+      "C": {
+        "max_abs": 5.23046875,
+        "median_channel_max": 3.287109375,
+        "max_to_median": 1.5912061794414736,
+        "channels_at_least_10x_median": 0,
+        "top5_channels": [
+          2877,
+          239,
+          614,
+          669,
+          1609
+        ],
+        "median_relative_error": 0.1349117010831833,
+        "p95_relative_error": 0.15766073837876318,
+        "token_index": 974,
+        "token_id": 824,
+        "step": 0.4027901589870453
+      }
+    }
+  },
+  "checks": {
+    "loss_abs_diff": 0.00016951560974121094,
+    "loss_tolerance": 0.01,
+    "max_relative_norm_diff_BC": {
+      "0": 0.00029795660520903766,
+      "10": 0.0003259276563767344,
+      "15": 0.00016811855311971158,
+      "31": 0.0003743776760529727
+    },
+    "norm_tolerance": 0.005,
+    "layer10_sparse_outliers": false,
+    "outlier_rule": "Layer 10: 1 to 41 of 4096 channel peaks at least 10 times the median channel peak",
+    "passed": false
+  }
+}

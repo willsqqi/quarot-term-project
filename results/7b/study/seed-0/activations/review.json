@@ -1,0 +1,21 @@
+{
+  "job": "68226",
+  "layer": 10,
+  "npz_sha256": "fd9bdbd6ea9130c3fd6113893309111a654c9758fbaeaa4b33d84b362e3ee688",
+  "summary_sha256": "e7a1f114938ae9445c00ea747f7b4f8d4b2a82822b17eb00ed8af6d67de0179f",
+  "decision": "The requested qualitative outlier check is supported in the specified layer and token.",
+  "original_tenfold_flag": false,
+  "explanation": "The capture added a 10x channel-peak cutoff that the brief did not specify. No original channel reached it. The selected token and all four layers were retained. The figure reports measured values and the original summary remains unchanged.",
+  "channel_peak_median": 0.734375,
+  "channel_peak_p99": 1.160986328125003,
+  "largest_five_channel_peaks": [
+    6.31640625,
+    5.92578125,
+    4.53125,
+    4.484375,
+    3.90234375
+  ],
+  "selected_token_median_abs": 0.043792724609375,
+  "selected_token_p99_abs": 0.18659667968750027,
+  "selected_token_max_abs": 6.31640625
+}

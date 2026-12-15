@@ -1,0 +1,22 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+      xbar stacked, bar width=11pt, width=0.92\linewidth, height=3.6cm,
+      symbolic y coords={FP16,INT4}, ytick=data, xmin=0, xmax=@@limit@@,
+      xlabel={GPU kernel time in prompt processing (ms), batch $4{\times}2{,}048$},
+      enlarge y limits=0.45,
+      legend style={at={(0.5,1.08)},anchor=south,font=\scriptsize,legend columns=4},
+      tick label style={font=\scriptsize}, label style={font=\scriptsize}, nodes near coords style={font=\tiny}]
+    \addplot[fill=gray!65,draw=black!70] coordinates {@@gemm@@};
+    \addplot[fill=blue!65,draw=blue!80!black] coordinates {@@quantization@@};
+    \addplot[fill=cyan!40,draw=cyan!60!black] coordinates {@@hadamard@@};
+    \addplot[fill=gray!15,draw=black!50] coordinates {@@other@@};
+    \legend{Matrix multiply,Quantization,Hadamard,All other kernels}
+    \node[anchor=west,font=\scriptsize] at (axis cs:@@fp_x@@,FP16) {@@fp_total@@ ms};
+    \node[anchor=west,font=\scriptsize] at (axis cs:@@int_x@@,INT4) {@@int_total@@ ms};
+  \end{axis}
+  \end{tikzpicture}
+  \caption{Prefill on one profiled run per precision. Bars sum GPU kernel durations. The final segment combines cache, attention and uncategorized kernels.}
+  \label{fig:breakdown}
+\end{figure}

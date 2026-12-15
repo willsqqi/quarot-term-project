@@ -1,0 +1,12 @@
+\begin{table}[H]
+  \caption{Ablations on WikiText-2 perplexity (lower is better).}
+  \label{tab:abl}
+  \centering\small
+  \begin{tabular}{lcccr}
+    \toprule
+    Weights & Rotation & Q/K rotation & KV bits & Perplexity \\
+    \midrule
+@@rows@@
+    \bottomrule
+  \end{tabular}
+\end{table}

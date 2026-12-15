@@ -1,0 +1,12 @@
+\begin{table}[H]
+  \caption{Quality of Llama 2 7B. PIQA uses character-normalized log-likelihood.}
+  \label{tab:acc}
+  \centering\small
+  \begin{tabular}{lccc}
+    \toprule
+    & FP16 & QuaRot (study) & QuaRot (paper) \\
+    \midrule
+@@rows@@
+    \bottomrule
+  \end{tabular}
+\end{table}

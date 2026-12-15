@@ -1,0 +1,38 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[textwidth=5.5in,textheight=9.15in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times,amsmath,amssymb,booktabs,graphicx,subcaption,float,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.17}
+\renewcommand{\tiny}{\fontsize{6pt}{7pt}\selectfont}
+\renewcommand{\scriptsize}{\fontsize{7pt}{8pt}\selectfont}
+\captionsetup{font=small,skip=5pt}
+\setlength{\parindent}{0pt}
+\setlength{\intextsep}{9pt}
+\setlength{\textfloatsep}{9pt}
+\setlength{\tabcolsep}{5pt}
+\raggedbottom
+\newcommand{\heading}[2]{%
+  {\sffamily\footnotesize\color{blue!60!black}NYU CLOUD AND MACHINE LEARNING \hfill QUAROT / LLAMA 2 7B}\par
+  \vspace{3pt}\hrule\vspace{8pt}
+  {\large\bfseries #1}\par\vspace{3pt}
+  {\small #2}\par\vspace{3pt}}
+\pdfinfo{/Title (QuaRot on Llama 2 7B - Experimental Results)}
+\begin{document}
+% Keep the numbering used in the full paper.
+\setcounter{table}{2}
+\setcounter{figure}{2}
+\heading{Quality and whole-model performance}{We evaluated simulated quantization for quality. The timing runs used a separately converted packed INT4 checkpoint.}
+\input{table3}
+{\small On PIQA, FP16 alone answered @@fp@@ questions correctly and QuaRot alone answered @@qr@@ correctly. The normalized gap was @@gap@@ percentage points (exact two-sided McNemar $p=@@p@@$).}
+\input{table4}
+{\small The three GPTQ rotation controls retain a 16-bit KV cache. The unrotated control uses FP32 for values that overflow the FP16 range.}
+\input{figure3}
+{\small The prompt pass produces the first output token. The remaining 127 decode steps complete the 128-token generation. Panel (b) excludes prefill. The overall peak uses the larger allocation of the two phases within each repetition.}
+\newpage
+\heading{GPU kernel profiles and roofline estimates}{Kernel durations come from Nsight Systems. Rates use the @@stat@@ latency measured outside the profiler.}
+\input{figure4}
+\input{figure5}
+\input{table5}
+{\small Reference values come from Ashkboos et al., \textit{QuaRot} (NeurIPS 2024), Tables 9 and 15--17. The memory comparison uses the 7B model. The FP16/INT4 ratio measures decode allocation.}
+\end{document}

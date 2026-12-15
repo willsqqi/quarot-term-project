@@ -1,0 +1,13 @@
+\begin{table}[H]
+  \caption{Our whole-model study versus the QuaRot paper's reported numbers.}
+  \label{tab:paper}
+  \centering\small
+  \begin{tabular}{lcc}
+    \toprule
+    Metric & QuaRot paper & Our study \\
+    \midrule
+@@rows@@
+    \bottomrule
+  \end{tabular}\\[3pt]
+  {\scriptsize Prefill uses 2{,}048 tokens at batch 1 and 4. The paper's decode timing covers attention only.}
+\end{table}

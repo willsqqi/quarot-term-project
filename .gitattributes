@@ -1,0 +1,11 @@
+*.py text eol=lf
+*.sbatch text eol=lf
+*.sh text eol=lf
+*.json -text
+*.csv -text
+*.npz binary
+*.db binary
+quality/.checkpoints/7b/study/partial export-ignore
+quality/.checkpoints/7b/study/piqa-validation.jsonl export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore

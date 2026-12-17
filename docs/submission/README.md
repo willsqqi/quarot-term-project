@@ -14,6 +14,9 @@ The script writes CSV and LaTeX files to `build/`. [View the results PDF](QuaRot
 (cd build && pdflatex -halt-on-error report.tex)
 ```
 
+## Full Report Link (Overleaf)
+https://www.overleaf.com/project/6b207d76c6c017bcab993dcd
+
 ## Optional GPU rerun
 
 For fresh measurements, use Linux x86-64, an A100 (40 GB), a CUDA 12.1-compatible driver and Nsight Systems (`nsys`). Allow about 85 GB RAM and 100 GB disk space.
